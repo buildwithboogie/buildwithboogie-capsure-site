@@ -1,9 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { audio } from '../content.js';
-import { ph } from '../lib/format.js';
+import { allSet } from '../lib/format.js';
+// Only published clips with a finished transcript are shown.
+const clips = audio.clips.filter((c) => c.published && allSet(c));
 ---
-<section id="listen" class="section listen-section" aria-labelledby="listen-title">
+{clips.length > 0 && <section id="listen" class="section listen-section" aria-labelledby="listen-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Hear it</p>
@@ -11,7 +13,7 @@ import { ph } from '../lib/format.js';
       <p>{audio.intro}</p>
     </div>
     <div class="clips">
-      {audio.clips.map((clip, i) => (
+      {clips.map((clip, i) => (
         <article class={`clip reveal${i === 0 ? ' is-good' : ' is-bad'}`} aria-labelledby={`clip-${i}`}>
           <span class="clip-icon"><Icon name={i === 0 ? 'check' : 'phone'} /></span>
           <h3 id={`clip-${i}`}>{clip.title}</h3>
@@ -21,13 +23,13 @@ import { ph } from '../lib/format.js';
           </audio>
           <details class="transcript">
             <summary>Read the transcript</summary>
-            <p set:html={ph(clip.transcript)} />
+            <p>{clip.transcript}</p>
           </details>
         </article>
       ))}
     </div>
   </div>
-</section>
+</section>}
 
 <style>
   .listen-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

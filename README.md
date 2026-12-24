@@ -10,18 +10,19 @@ Built with Astro, which turns these files into a plain, fast website. It's hoste
 **`src/content.js`** holds every word, price, stat, case study, FAQ answer and contact detail.
 To change the site, ask Claude something like *"In content.js, change the Response Engine price to £1,750"*.
 
-Anything in `[SQUARE BRACKETS]` is a placeholder. On the page it's **highlighted yellow**, so you can see at a glance what still needs filling in.
+Anything in `[SQUARE BRACKETS]` is a placeholder. **Visitors never see it:** that stat, case study, contact detail or calendar stays hidden until you fill it in. To see what's left, search `content.js` for `[`.
 
 | To change… | Where |
 |---|---|
 | Words, prices, stats, FAQ, contact details, Cal.com link | `src/content.js` |
-| Audio clips | Replace the files in `public/audio/` (keep the same names, or update `content.js`) |
+| Audio clips | Put real recordings in `public/audio/`, then fill in the transcript and set `published: true` in `content.js`. The computer-generated stand-ins are in `drafts/audio/`, which isn't published |
 | Colours | The top of `src/styles/global.css` (`--accent` is the green) |
 | Privacy Policy / Terms text | `src/pages/privacy.astro`, `src/pages/terms.astro` |
 | Social share image | Edit `scripts/og-image.html`, then run `node scripts/make-images.cjs` |
 
 ## Things that switch on automatically
 
+- **Statistics and case studies:** each appears once all its placeholders are filled in with real results.
 - **Booking calendar:** appears as soon as `calLink` in `content.js` is a real Cal.com link.
 - **Analytics + cookie banner:** appear as soon as `plausibleDomain` in `content.js` is filled in. Analytics only loads after a visitor clicks "Accept".
 - **Web address:** set `url` in `content.js` to your live address (e.g. your own domain) so search engines and the sitemap use it.

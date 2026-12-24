@@ -1,33 +1,33 @@
 ---
 import { proof } from '../content.js';
-import { ph } from '../lib/format.js';
+import { allSet } from '../lib/format.js';
+// Only finished case studies are shown; with none, the section is left out.
+const cases = proof.cases.filter(allSet);
 ---
-<section id="our-work" class="section" aria-labelledby="proof-title">
+{cases.length > 0 && <section id="our-work" class="section" aria-labelledby="proof-title">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Proof</p>
       <h2 id="proof-title">{proof.title}</h2>
       <p>{proof.intro}</p>
-      {proof.placeholderNotice && <p class="notice"><mark class="ph">{proof.placeholderNotice}</mark></p>}
     </div>
     <ul class="cases">
-      {proof.cases.map((c) => (
+      {cases.map((c) => (
         <li class="case reveal">
           <p class="case-client">{c.client}</p>
-          <h3 set:html={ph(c.business)} />
+          <h3>{c.business}</h3>
           <dl>
-            <div><dt>Problem</dt><dd set:html={ph(c.problem)} /></div>
-            <div><dt>What we did</dt><dd set:html={ph(c.did)} /></div>
+            <div><dt>Problem</dt><dd>{c.problem}</dd></div>
+            <div><dt>What we did</dt><dd>{c.did}</dd></div>
           </dl>
-          <p class="case-result"><span>Result</span><strong set:html={ph(c.result)} /></p>
+          <p class="case-result"><span>Result</span><strong>{c.result}</strong></p>
         </li>
       ))}
     </ul>
   </div>
-</section>
+</section>}
 
 <style>
-  .notice { font-size: 15px !important; }
   .cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
   .case { display: flex; flex-direction: column; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
   .case-client { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }

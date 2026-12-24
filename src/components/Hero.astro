@@ -1,7 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { hero, evidence } from '../content.js';
-import { ph } from '../lib/format.js';
+import { isSet, allSet } from '../lib/format.js';
+// Only real, filled-in figures are ever shown.
+const stats = isSet(evidence.intro) ? evidence.stats.filter(allSet) : [];
 const stateIcon: Record<string, string> = { missed: 'phone', sent: 'message', booked: 'check' };
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -36,19 +38,19 @@ const stateIcon: Record<string, string> = { missed: 'phone', sent: 'message', bo
   </div>
 </section>
 
-<section class="evidence" aria-labelledby="evidence-title">
+{stats.length > 0 && <section class="evidence" aria-labelledby="evidence-title">
   <div class="wrap">
-    <h2 id="evidence-title" class="evidence-intro" set:html={ph(evidence.intro)} />
+    <h2 id="evidence-title" class="evidence-intro">{evidence.intro}</h2>
     <ul class="evidence-grid">
-      {evidence.stats.map((s) => (
+      {stats.map((s) => (
         <li class="evidence-item reveal">
-          <span class="evidence-figure" set:html={ph(s.figure)} />
-          <span class="evidence-label" set:html={ph(s.label)} />
+          <span class="evidence-figure">{s.figure}</span>
+          <span class="evidence-label">{s.label}</span>
         </li>
       ))}
     </ul>
   </div>
-</section>
+</section>}
 
 <style>
   .hero { padding: clamp(48px, 9vw, 112px) 0 clamp(56px, 8vw, 96px); position: relative; overflow: hidden; }
