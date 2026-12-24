@@ -6,9 +6,9 @@
 //
 //  Rules of thumb:
 //   • Change the text between the quote marks, leave the rest alone.
-//   • Anything in [SQUARE BRACKETS] is a placeholder. On the live page
-//     it shows with a yellow highlight so you can't miss it. Replace
-//     the whole thing, brackets included, with the real value.
+//   • Anything in [SQUARE BRACKETS] is a placeholder. Visitors never see
+//     it: that stat, case study, contact detail or calendar stays hidden
+//     until you replace the whole thing, brackets included.
 //   • To use an apostrophe inside 'single quotes', write it as \'
 //     (or just use the curly ’ character instead).
 // =====================================================================
@@ -38,8 +38,8 @@ export const contact = {
   country: 'GB',
 
   // Your Cal.com booking link for the 15-minute call,
-  // e.g. 'https://cal.com/capsure/15min'. Until you add it, a placeholder
-  // box shows where the calendar will appear.
+  // e.g. 'https://cal.com/capsure/15min'. The calendar stays hidden until
+  // you add it.
   calLink: '[CAL.COM LINK]',
 
   // The enquiry form emails each enquiry to you via Web3Forms (free).
@@ -88,6 +88,7 @@ export const hero = {
 
 // ---------------------------------------------------------------------
 // 2. EVIDENCE STRIP — from YOUR mystery-shopping. Never invent figures.
+//    The strip appears once the intro and at least one stat are filled in.
 // ---------------------------------------------------------------------
 export const evidence = {
   intro:
@@ -230,13 +231,13 @@ export const packages = {
 
 // ---------------------------------------------------------------------
 // 6. PROOF / OUR WORK — swap these for real (anonymised) results.
-//    No made-up names, testimonials or logos.
+//    No made-up names, testimonials or logos. Each card appears only once
+//    all of its [PLACEHOLDERS] are filled in; with none, the section hides.
 // ---------------------------------------------------------------------
 export const proof = {
   title: 'Our work',
   intro:
     'Anonymised findings from Leak Audits. We publish client names only with written permission.',
-  placeholderNotice: 'Placeholder cards. Real audit findings will replace these.',
   cases: [
     {
       client: 'Client A',
@@ -266,12 +267,17 @@ export const proof = {
 // 7. LISTEN TO IT — audio files live in /public/audio/
 //    To swap: replace the file in public/audio with the same name,
 //    or change the file name here.
+//    A clip appears only when published is true AND its transcript is
+//    filled in. The two original files were computer-generated stand-ins,
+//    so they were moved to drafts/audio/ and are not on the website.
+//    Only publish a "real firm" clip if it is a genuine recording.
 // ---------------------------------------------------------------------
 export const audio = {
   title: 'Listen to it',
   intro: 'Hear the difference between a call that books and a call that rings out.',
   clips: [
     {
+      published: false,
       title: 'Our answering, on a demo call',
       description:
         'A homeowner rings a fictional kitchen company at 7:40pm. The call is answered, the assistant says it’s automated, and a design visit gets booked.',
@@ -279,6 +285,7 @@ export const audio = {
       transcript: '[TRANSCRIPT OF THE DEMO CALL — paste it here once recorded]',
     },
     {
+      published: false,
       title: 'A real firm’s phone, ringing out',
       description:
         'Recorded during our mystery-shopping. Company details removed. Nobody answered, and there was no voicemail.',
@@ -296,7 +303,7 @@ export const faq = {
   items: [
     {
       q: 'Will it sound like a robot?',
-      a: 'It sounds natural, but it never pretends to be a person. It tells the caller it’s an automated assistant for your company, takes their details, books the visit where it can, and passes anything complicated to a human, you or your team, straight away. It only picks up when your team can’t: overflow, evenings and weekends. You can hear it above.',
+      a: 'It sounds natural, but it never pretends to be a person. It tells the caller it’s an automated assistant for your company, takes their details, books the visit where it can, and passes anything complicated to a human, you or your team, straight away. It only picks up when your team can’t: overflow, evenings and weekends.',
     },
     {
       q: 'What happens to my receptionist?',
@@ -330,7 +337,7 @@ export const faq = {
 // ---------------------------------------------------------------------
 export const finalCta = {
   title: 'Find out exactly what’s leaking.',
-  text: 'The Leak Audit is £750, credited in full against your first month if you start within 14 days. Send the form or book a 15-minute call. You’ll talk to a person, not a sales script.',
+  text: 'The Leak Audit is £750, credited in full against your first month if you start within 14 days. Send the form and we’ll arrange a 15-minute call. You’ll talk to a person, not a sales script.',
   formTitle: 'Request your Leak Audit',
   formTime: 'Takes about 30 seconds',
   nextStepsTitle: 'What happens next',
@@ -341,6 +348,7 @@ export const finalCta = {
   ],
   reassurance: 'No obligation. Your details are never shared or sold.',
   bookingTitle: 'Or book a 15-minute call',
+  directTitle: 'Or contact us directly', // used until the booking calendar is on
   trades: [
     'Kitchens',
     'Windows & doors',
@@ -362,7 +370,7 @@ export const finalCta = {
   submitLabel: 'Send my request',
   thankYouTitle: 'Thanks, that’s with us.',
   thankYouText:
-    'We’ll reply within one working day to arrange your Leak Audit. If it’s urgent, call or email us using the details below.',
+    'We’ll reply within one working day to arrange your Leak Audit.',
 };
 
 export const stickyCta = 'Get your Leak Audit';

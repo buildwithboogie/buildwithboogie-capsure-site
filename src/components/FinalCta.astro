@@ -2,9 +2,13 @@
 // Final call to action: enquiry form (sent by email via Web3Forms) + Cal.com booking.
 import Icon from './Icon.astro';
 import { finalCta as f, contact } from '../content.js';
-import { ph, isSet, telHref } from '../lib/format.js';
+import { isSet, telHref } from '../lib/format.js';
 
 const calReady = isSet(contact.calLink);
+const emailReady = isSet(contact.email);
+const phoneReady = isSet(contact.phone);
+const directReady = emailReady || phoneReady;
+const sendError = 'Sorry, that didn’t send. Please try again' + (directReady ? ', or contact us using the details on this page.' : ' in a few minutes.');
 // Where people land if they send the form with JavaScript switched off.
 const thanksUrl = new URL('/thanks/', Astro.site).href;
 let calPath = '';
@@ -30,7 +34,7 @@ if (calReady) {
       </ol>
     </div>
 
-    <div class="final-grid">
+    <div class:list={['final-grid', { 'form-only': !calReady && !directReady }]}>
       <div class="panel form-panel">
         <div class="form-head">
           <h3>{f.formTitle}</h3>
@@ -46,6 +50,7 @@ if (calReady) {
           action="https://api.web3forms.com/submit"
           class="enquiry-form"
           data-enquiry-form
+          data-send-error={sendError}
         >
           <input type="hidden" name="access_key" value={contact.enquiryEmailKey} />
           <input type="hidden" name="subject" value="New Leak Audit enquiry from the Capsure website" />
@@ -113,13 +118,13 @@ if (calReady) {
           <span class="thanks-icon"><Icon name="check" size={28} /></span>
           <h3>{f.thankYouTitle}</h3>
           <p>{f.thankYouText}</p>
-          <a href="#booking" class="btn btn-ghost thanks-book">Don’t want to wait? Book a 15-minute call<Icon name="arrow" /></a>
+          {calReady && <a href="#booking" class="btn btn-ghost thanks-book">Don’t want to wait? Book a 15-minute call<Icon name="arrow" /></a>}
         </div>
       </div>
 
-      <div class="panel booking-panel" id="booking">
-        <h3>{f.bookingTitle}</h3>
-        {calReady ? (
+      {(calReady || directReady) && <div class="panel booking-panel" id="booking">
+        <h3>{calReady ? f.bookingTitle : f.directTitle}</h3>
+        {calReady && (
           <>
             <div class="cal-frame">
               <div id="cal-inline" data-cal-path={calPath} data-cal-origin={calOrigin}>
@@ -128,25 +133,13 @@ if (calReady) {
             </div>
             <p class="cal-fallback">Calendar not showing? <a href={contact.calLink} target="_blank" rel="noopener">Open the booking page</a>.</p>
           </>
-        ) : (
-          <div class="cal-placeholder">
-            <Icon name="calendar" size={32} />
-            <p>Your Cal.com booking calendar appears here once you add your link in <code>content.js</code>.</p>
-            <p set:html={ph(contact.calLink)} />
-          </div>
         )}
 
-        <ul class="direct">
-          <li>
-            <Icon name="mail" size={20} />
-            {isSet(contact.email) ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span set:html={ph(contact.email)} />}
-          </li>
-          <li>
-            <Icon name="phone" size={20} />
-            {isSet(contact.phone) ? <a href={telHref(contact.phone)}>{contact.phone}</a> : <span set:html={ph(contact.phone)} />}
-          </li>
-        </ul>
-      </div>
+        {directReady && <ul class="direct">
+          {emailReady && <li><Icon name="mail" size={20} /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+          {phoneReady && <li><Icon name="phone" size={20} /><a href={telHref(contact.phone)}>{contact.phone}</a></li>}
+        </ul>}
+      </div>}
     </div>
   </div>
 </section>
@@ -221,7 +214,7 @@ if (calReady) {
         thanks.hidden = false;
         thanks.focus();
       } catch {
-        err.textContent = 'Sorry, that didn’t send. Please try again, or email or call us using the details on this page.';
+        err.textContent = form.dataset.sendError!;
         err.hidden = false;
         btn.disabled = false;
         btn.innerHTML = label;
@@ -300,6 +293,7 @@ if (calReady) {
 <style>
   .final { background: radial-gradient(1000px 500px at 80% 0%, rgba(61,220,151,.08), transparent 60%), var(--bg); }
   .final-grid { display: grid; gap: 20px; }
+  .form-only { max-width: 760px; }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 4vw, 36px); }
   .panel > h3 { margin-bottom: 22px; }
 
@@ -351,12 +345,6 @@ if (calReady) {
   .cal-frame { min-height: 520px; max-height: 760px; width: 100%; overflow-y: auto; overscroll-behavior: contain; border-radius: 10px; }
   .cal-loading { color: var(--muted); padding: 20px 0; }
   .cal-fallback { font-size: 14px; color: var(--muted); margin-top: 12px; }
-  .cal-placeholder {
-    display: grid; justify-items: start; gap: 12px; padding: 28px;
-    border: 2px dashed var(--line); border-radius: 12px; color: var(--muted);
-  }
-  .cal-placeholder :global(svg) { color: var(--accent); }
-  .cal-placeholder code { color: var(--text); }
   .direct { list-style: none; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
   .direct li { display: flex; align-items: center; gap: 12px; }
   .direct :global(svg) { color: var(--accent); flex: none; }
@@ -364,5 +352,5 @@ if (calReady) {
   .direct a:hover { text-decoration: underline; }
 
   @media (min-width: 640px) { .row-2 { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1000px) { .final-grid { grid-template-columns: 1.15fr 1fr; align-items: start; } }
+  @media (min-width: 1000px) { .final-grid:not(.form-only) { grid-template-columns: 1.15fr 1fr; align-items: start; } }
 </style>

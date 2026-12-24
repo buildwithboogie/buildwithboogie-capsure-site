@@ -1,7 +1,7 @@
 ---
 import Wordmark from './Wordmark.astro';
 import { site, contact } from '../content.js';
-import { ph, isSet, telHref } from '../lib/format.js';
+import { isSet, telHref } from '../lib/format.js';
 const { analyticsOn = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
@@ -14,20 +14,12 @@ const year = new Date().getFullYear();
         <p class="footer-place">Based in {contact.town}, {contact.county}. Missed-call and enquiry follow-up for home-improvement companies across Surrey, Sussex and the South East, including {contact.areas.slice(0, -1).join(', ')} and {contact.areas.at(-1)}.</p>
       </div>
       <ul class="footer-contact">
-        <li>
-          {isSet(contact.email)
-            ? <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            : <span set:html={ph(contact.email)} />}
-        </li>
-        <li>
-          {isSet(contact.phone)
-            ? <a href={telHref(contact.phone)}>{contact.phone}</a>
-            : <span set:html={ph(contact.phone)} />}
-        </li>
+        {isSet(contact.email) && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+        {isSet(contact.phone) && <li><a href={telHref(contact.phone)}>{contact.phone}</a></li>}
       </ul>
     </div>
     <div class="footer-bottom">
-      <p class="legal" set:html={`© ${year} ${ph(contact.legalLine)}`} />
+      <p class="legal">© {year} {isSet(contact.legalLine) ? contact.legalLine : site.name}</p>
       <ul class="footer-links">
         <li><a href="/privacy/">Privacy Policy</a></li>
         <li><a href="/terms/">Terms</a></li>

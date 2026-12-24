@@ -1,18 +1,19 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import { contact } from '../content.js';
-import { ph } from '../lib/format.js';
-const email = ph(contact.email);
+import { isSet } from '../lib/format.js';
+const emailReady = isSet(contact.email);
+const calReady = isSet(contact.calLink);
 ---
-<Legal title="Privacy Policy" description="How Capsure collects, uses and protects personal data under UK GDPR." updated="20 November 2026">
+<Legal title="Privacy Policy" description="How Capsure collects, uses and protects personal data under UK GDPR." updated="24 December 2026">
   <h2>Who we are</h2>
-  <p set:html={`Capsure (“we”, “us”) is the controller of the personal data described in this policy when you use this website or contact us. You can reach us at ${email}.`} />
+  <p>Capsure (“we”, “us”) is the controller of the personal data described in this policy when you use this website or contact us. You can reach us {emailReady ? <>at <a href={`mailto:${contact.email}`}>{contact.email}</a></> : <>using the <a href="/#get-audit">enquiry form</a></>}.</p>
   <p>When we work for a client business, we handle that business’s customer enquiries as a <strong>data processor</strong> on the client’s instructions, under a separate written data processing agreement. This policy covers our own website and enquiries only.</p>
 
   <h2>What we collect</h2>
   <ul>
     <li><strong>Enquiry form:</strong> your name, company, email, phone number, trade, monthly lead spend range and anything you tell us about your enquiry handling.</li>
-    <li><strong>Call bookings:</strong> the details you give when booking through Cal.com (name, email and any notes).</li>
+    {calReady && <li><strong>Call bookings:</strong> the details you give when booking through Cal.com (name, email and any notes).</li>}
     <li><strong>Emails and calls:</strong> what you send us or tell us when you get in touch.</li>
     <li><strong>Technical data:</strong> our hosting provider keeps standard server logs (such as IP address and browser type) for security. If analytics is switched on, we use Plausible, which does not use cookies or collect personal data, and only after you accept.</li>
   </ul>
@@ -30,7 +31,7 @@ const email = ph(contact.email);
   <ul>
     <li>Cloudflare (website hosting and security)</li>
     <li>Web3Forms (delivers website enquiries to our inbox)</li>
-    <li>Cal.com (call booking)</li>
+    {calReady && <li>Cal.com (call booking)</li>}
     <li>Google Workspace (email, calendar and documents)</li>
     <li>Our accounting software and customer-management (CRM) software providers</li>
     <li>Plausible Analytics (only if analytics is switched on)</li>
@@ -41,11 +42,11 @@ const email = ph(contact.email);
   <p>Enquiries that don’t become work: up to 24 months after our last contact. Client records: for the length of our contract and then 6 years for tax and legal purposes. We then delete or anonymise it.</p>
 
   <h2>Your rights</h2>
-  <p set:html={`Under UK GDPR you can ask to access, correct, delete or restrict your data, object to how we use it, withdraw consent, and ask for a copy in a portable format. Email ${email}. We’ll reply within one month.`} />
+  <p>Under UK GDPR you can ask to access, correct, delete or restrict your data, object to how we use it, withdraw consent, and ask for a copy in a portable format. {emailReady ? <>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</> : <>Contact us using the <a href="/#get-audit">enquiry form</a>.</>} We’ll reply within one month.</p>
   <p>If you’re unhappy with how we’ve handled your data, you can complain to the Information Commissioner’s Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a> or on 0303 123 1113. We’d appreciate the chance to put it right first.</p>
 
   <h2>Cookies</h2>
-  <p>This website doesn’t use advertising or tracking cookies. If analytics is switched on, you’ll be asked first, and your choice is remembered in your browser’s storage. The Cal.com booking calendar may set its own cookies needed to make a booking.</p>
+  <p>This website doesn’t use advertising or tracking cookies. If analytics is switched on, you’ll be asked first, and your choice is remembered in your browser’s storage.{calReady && ' The Cal.com booking calendar may set its own cookies needed to make a booking.'}</p>
 
   <h2>Changes</h2>
   <p>We’ll update this page if anything changes. The date at the top shows the latest version.</p>

@@ -1,10 +1,10 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { contact, packages } from '../content.js';
-import { ph } from '../lib/format.js';
-const email = ph(contact.email);
+import { contact, packages, audio } from '../content.js';
+import { isSet, allSet } from '../lib/format.js';
+const audioShown = audio.clips.some((c) => c.published && allSet(c));
 ---
-<Legal title="Terms" description="Website terms of use and a summary of Capsure's service terms." updated="20 November 2026">
+<Legal title="Terms" description="Website terms of use and a summary of Capsure's service terms." updated="24 December 2026">
   <h2>About these terms</h2>
   <p>These terms cover your use of this website and summarise how our services are sold. Each client also signs a written service agreement, and if anything here differs from that agreement, the agreement wins.</p>
 
@@ -12,7 +12,7 @@ const email = ph(contact.email);
   <ul>
     <li>The content is general information about our services. It isn’t advice for your particular business.</li>
     <li>The Leak Calculator gives an estimate based on the numbers you enter. It isn’t a guarantee of results.</li>
-    <li>Audio clips labelled as demos are illustrations using a fictional company. Recordings of real businesses have identifying details removed.</li>
+    {audioShown && <li>Audio clips labelled as demos are illustrations using a fictional company. Recordings of real businesses have identifying details removed.</li>}
     <li>You may not copy or reuse the site’s content or design for commercial purposes without permission.</li>
   </ul>
 
@@ -36,5 +36,5 @@ const email = ph(contact.email);
   <p>These terms are governed by the law of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
 
   <h2>Contact</h2>
-  <p set:html={`Questions about these terms: ${email}.`} />
+  <p>Questions about these terms? {isSet(contact.email) ? <>Email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</> : <>Contact us using the <a href="/#get-audit">enquiry form</a>.</>}</p>
 </Legal>

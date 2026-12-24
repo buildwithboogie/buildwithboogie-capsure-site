@@ -15,7 +15,6 @@
   --accent-ink: #06150e;
   --accent-soft: rgba(61, 220, 151, 0.12);
   --danger: #ff8a7a;
-  --placeholder: #ffd84d;
 
   --font-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -112,15 +111,6 @@ p { margin: 0; }
   outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
-}
-
-/* Placeholder highlight: [X] values still to be filled in */
-mark.ph {
-  background: var(--placeholder);
-  color: #1a1400;
-  padding: 0 .25em;
-  border-radius: 4px;
-  font-weight: 600;
 }
 
 .sr-only {
